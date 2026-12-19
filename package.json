@@ -1,0 +1,22 @@
+{
+  "name": "pawfect-newyear",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --mode demo",
+    "build": "tsc && vite build --base=./",
+    "demo": "tsc && vite build --mode demo --outDir work/demo",
+    "test": "node tests.mjs"
+  },
+  "dependencies": {
+    "@fontsource/noto-sans-tc": "^5.3.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "lucide-react": "^1.94.0",
+    "playwright": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}
