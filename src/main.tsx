@@ -438,10 +438,11 @@ function App() {
         <section id="info">
           <Title n="06" text="訂購須知" />
           <p className="warn">因年前時間有限，額滿收單會在 <a className="drawing-link" href="https://www.instagram.com/hedy_painting/" target="_blank" rel="noopener noreferrer">Instagram</a> 公告，建議盡早下單！</p>
-          <p>✦　新春商品採固定版型，不提供套版校稿及賀詞更換。</p>
-          <p>✦　{cancellation}</p>
-          <p>✦　{defects}</p>
-          <p>✦　{overseas}</p>
+          <p className="order-note">新春商品採固定版型，不提供套版校稿及賀詞更換。</p>
+          <p className="order-note">因螢幕顯色、紙張材質及印刷特性不同，印刷成品與螢幕顯示可能存在些許色差，顏色請以實品為準，能接受再下單唷！</p>
+          <p className="order-note">{cancellation}</p>
+          <p className="order-note">{defects}</p>
+          <p className="order-note">{overseas}</p>
         </section>
         <section id="faq">
           <Title n="07" text="常見問題 Q&A" />
