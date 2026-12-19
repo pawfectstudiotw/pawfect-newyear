@@ -475,3 +475,6 @@ footer a { flex-shrink:0 }
 
 .order-reminders { padding-left: 1.4em; display: grid; gap: 6px; }
 .order-reminders li::marker { content: "✦ "; color: var(--r); }
+
+.style-code { display:block; color:var(--red) }
+.pack-count { display:inline-block; font-size:.9em; white-space:nowrap }

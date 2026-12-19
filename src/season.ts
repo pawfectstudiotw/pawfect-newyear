@@ -42,6 +42,7 @@ export const goods = [
     description: "選用 120 磅美術紙，逐一手工裁切、折製，讓每一份新年祝福都更有溫度。",
     spec: "6 入／組・同組相同設計",
     unit: "組",
+    codes: "ABC",
     keys: ["envelope", "photoEnvelope"],
     prices: [
       [390, 450, 510],
@@ -56,6 +57,7 @@ export const goods = [
     description: "選用厚磅晶漾紙，表面有華麗亮澤感",
     spec: "2 入／組・同組相同設計",
     unit: "組",
+    codes: "DEF",
     keys: ["square", "photoSquare"],
     prices: [
       [120, 130, 140],
@@ -68,6 +70,7 @@ export const goods = [
     description: emailTiming + "\n圓形大頭貼若不需要中文字可告知移除。\n電子圖檔僅供個人收藏、社群分享，嚴禁商用或自行翻印。",
     spec: "手機桌布＋圓形大頭貼",
     unit: "份",
+    codes: "GHI",
     keys: ["digital", "digital"],
     prices: [
       [150, 175, 200],

@@ -165,7 +165,7 @@ function App() {
     "/?" +
     encodeURIComponent(message);
   function rows(g: (typeof groups)[number]) {
-    return g.rows.map((r) => {
+    return g.rows.map((r, index) => {
       const q = g.reason ? 0 : qty[r.id] || 0;
       return (
         <div className={"row " + (q ? "selected" : "")} key={r.id}>
@@ -179,7 +179,11 @@ function App() {
               </span>
             ))}
           <div className="item">
-            {r.label}
+            <b className="style-code">{g.codes[index]}款</b>
+            {r.label.replace("款 · ", "・")}
+            {g.key !== "digital" && (
+              <span className="pack-count">（{g.spec.split("・")[0].replaceAll(" ", "")}）</span>
+            )}
             <strong>{money(r.price)}</strong>
           </div>
           <div className="step">
@@ -297,7 +301,7 @@ function App() {
                     <Icon />
                     {g.name}
                   </h3>
-                  {g.spec}
+                  {g.key === "digital" ? g.spec : g.spec.split("・")[1]}
                   {goods[i].size && <div>尺寸　{goods[i].size}</div>}
                   {g.key === "digital" ? (
                     <ul className="product-note digital-notes">
@@ -366,7 +370,7 @@ function App() {
               onChange={(e) => N(e.target.value)}
               placeholder={
                 (mode === 1 ? "咪咪（虎斑貓）、毛毛（玳瑁貓）\n" : "") +
-                "單隻款紅包袋2組：咪咪1組、毛毛1組。\n雙隻款春聯1組：咪咪＋毛毛。\n單隻款電子圖檔1份：咪咪。"
+                "A款 咪咪1組、毛毛1組\nE款 咪咪＋毛毛1組\nG款 咪咪1份"
               }
             />
           </label>
