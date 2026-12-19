@@ -139,8 +139,8 @@ function App() {
     "－訂購商品－",
     ...items.map(
       (r, index) =>
-        (index + 1) + ". " + r.code + "款 " + r.name +
-        "（" + r.spec.split("・")[0].replaceAll(" ", "") + "）" +
+        (index + 1) + ". " + r.code + "款 " + r.label.split("款")[0] + r.name +
+        " （" + r.spec.split("・")[0].replaceAll(" ", "").replace("／", "/") + "）" +
         "\n" +
         money(r.price) +
         " × " +
