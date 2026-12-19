@@ -139,9 +139,8 @@ function App() {
     "－訂購商品－",
     ...items.map(
       (r, index) =>
-        (index + 1) + ". " + r.name +
-        "．" + r.label.split(" · ")[0] +
-        " ( " + r.spec.split("・")[0].replaceAll(" ", "").replace("／", "/").replace("＋", "+") + " )" +
+        (index + 1) + ". " + r.code + "款 " + r.name +
+        "（" + r.spec.split("・")[0].replaceAll(" ", "") + "）" +
         "\n" +
         money(r.price) +
         " × " +
@@ -165,7 +164,7 @@ function App() {
     "/?" +
     encodeURIComponent(message);
   function rows(g: (typeof groups)[number]) {
-    return g.rows.map((r, index) => {
+    return g.rows.map((r) => {
       const q = g.reason ? 0 : qty[r.id] || 0;
       return (
         <div className={"row " + (q ? "selected" : "")} key={r.id}>
@@ -179,7 +178,7 @@ function App() {
               </span>
             ))}
           <div className="item">
-            <b className="style-code">{g.codes[index]}款</b>
+            <b className="style-code">{r.code}款</b>
             {r.label.replace("款 · ", "・")}
             {g.key !== "digital" && (
               <span className="pack-count">（{g.spec.split("・")[0].replaceAll(" ", "")}）</span>

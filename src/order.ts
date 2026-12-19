@@ -8,13 +8,14 @@ export function catalog(mode: number) {
     const key = g.keys[photo];
     return {
       name: g.name,
-      codes: g.codes,
+
       spec: g.spec,
       key,
       reason: orderStatus,
       img: "",
       rows: variants.map((label, j) => ({
         id: i + "-" + j,
+        code: g.codes[j],
         label,
         img: g.images[j],
         price: g.prices[photo][j],
