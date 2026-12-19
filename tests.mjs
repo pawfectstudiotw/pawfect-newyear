@@ -25,8 +25,8 @@ try {
     });
     await p.goto("http://127.0.0.1:5177");
     const digital = p.locator("article").filter({hasText:"電子圖檔僅供個人收藏"});
-    assert.equal(await digital.locator(".digital-notes li").count(), 4);
-    assert.match(await digital.innerText(), /綠界付款時填寫的 Email/);
+    assert.equal(await digital.locator(".digital-notes li").count(), 3);
+    assert.doesNotMatch(await digital.innerText(), /綠界付款時填寫的 Email/);
     assert.equal(await p.locator("input[type=email]").count(), 0);
     assert.equal(await p.locator("#faq summary").count(), 10);
     assert.match(await digital.innerText(), /年前以 Email 寄出，全新插畫委託另與客服確認交期/);
@@ -34,9 +34,9 @@ try {
     assert.match(await p.locator("#info").innerText(), /PayPal 付款，另收 7% 手續費。實體商品透過中華郵政/);
     const freight = p.locator("#faq summary").nth(5);
     await freight.click();
-    assert.match(await p.locator("#faq details[open] p").innerText(), /兩次寄送皆免運。未滿額也只需支付一次運費/);
+    assert.match(await p.locator("#faq details[open] p").innerText(), /插畫繪製費與電子圖檔也計入免運門檻/);
     await freight.click();
-    assert.match(await digital.innerText(), /請私訊另外購買圖檔授權/);
+    assert.doesNotMatch(await digital.innerText(), /請私訊另外購買圖檔授權/);
     for (const variant of ["single","double","triple"]) {
       await digital.locator(`button.photo:has(img[src*="digital-${variant}"])`).click();
       const enlarged = digital.locator("dialog[open] img");
@@ -65,8 +65,11 @@ try {
     await amount(910);
     await add(6);
     await amount(1060);
-    await click("details:first-child summary");
-    await pick("details:first-child [aria-label^=增加]").first().click();
+    assert.equal(await pick("#extras button, #extras details").count(),0);
+    assert.equal(await pick("#extras .delivery-note").textContent(), "為專心製作新春限定商品，本區客製化商品品項，將於年後(2027/02/10)開始接單，若有任何疑問也歡迎洽詢官方LINE。");
+    await pick("#extras img").scrollIntoViewIfNeeded();
+    await pick("#extras img").evaluate(img=>img.decode());
+    for (const i of [2,4,4,3]) await add(i);
     await amount(1950);
     assert.match(await pick("footer").innerText(), /再消費 NT\$50/);
     assert.match(await pick("pre").innerText(), /綠界付款頁/);
@@ -78,38 +81,30 @@ try {
     assert.match(await pick("pre").innerText(), /已享滿額免運/);
     await remove(8);
     await add(6);
+    for (const i of [2,4,4,3]) await remove(i);
     await method(2);
     assert.match(await pick("#choose").innerText(), /五官清晰、頭部完整/);
-    await amount(2520);
+    await amount(1630);
     assert.deepEqual(
       await pick("article strong").allTextContents(),
       [540, 600, 660, 250, 300, 350, 250, 275, 300].map((n) => "NT$" + n),
     );
     assert.equal(await pick("input").count(), 0);
-    assert.equal(await pick("details summary small").count(), 13);
-    assert.match(await pick("pre").innerText(), /加購（年後收貨）・法蘭絨毛毯/);
-    await pick("details:first-child [aria-label^=增加]").first().click();
-    await amount(3410);
-    await pick("details:first-child [aria-label^=減少]").first().click();
     await method(1);
     assert.match(await pick(".drawing").innerText(), /年後收貨/);
-    await amount(1950);
+    await amount(1060);
     assert.match(await pick("pre").innerText(), /尚未包含插畫繪製費用/);
-    assert.equal(await pick("details summary small").count(), 13);
-    assert.match(await pick("pre").innerText(), /加購（年後收貨）・法蘭絨毛毯/);
-    await pick("details:first-child [aria-label^=增加]").first().click();
-    await amount(2840);
-    await pick("details:first-child [aria-label^=減少]").first().click();
+    assert.doesNotMatch(await pick("pre").innerText(), /加購/);
     const draw = part => click('[aria-label="增加'+part+'繪製隻數"]');
     await draw("頭部");
     assert.match(await pick("pre").innerText(), /已享滿額免運/);
     await draw("頭部");
     await draw("全身");
-    await amount(7650);
+    await amount(6760);
     await draw("半身");
-    await amount(9750);
+    await amount(8860);
     await click('[aria-label="減少半身繪製隻數"]');
-    await amount(7650);
+    await amount(6760);
     const mixed = await pick("pre").innerText();
     assert(mixed.includes("頭部：NT$1,600 × 2 隻＝NT$3,200"));
     assert(mixed.includes("全身：NT$2,500 × 1 隻＝NT$2,500"));
@@ -120,9 +115,9 @@ try {
     await click(".actions button:last-child");
     assert.equal(decodeURIComponent((await p.evaluate(()=>window.lastLink)).split("?")[1]),await pick("pre").textContent());
     await method(2);
-    await amount(2520);
+    await amount(1630);
     await method(0);
-    await amount(1950);
+    await amount(1060);
     await click(".actions button:first-child");
     const text = await pick("pre").textContent();
     assert.equal(await p.evaluate(() => navigator.clipboard.readText()), text);
@@ -133,7 +128,7 @@ try {
       ),
       text,
     );
-    assert(text.includes("NT$1,950"));
+    assert(text.includes("NT$1,060"));
     assert(
       await p.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
@@ -147,17 +142,11 @@ try {
   await p.goto("http://127.0.0.1:5177");
   await p.locator("article [aria-label^=增加]").first().click();
   await p.locator("article [aria-label^=增加]").nth(3).click();
-  await p.locator("summary").first().click();
-  await p.locator("details [aria-label^=增加]").first().click();
-  assert.equal(await p.locator("footer b").innerText(), "NT$1,400");
+  assert.equal(await p.locator("footer b").innerText(), "NT$510");
   await p.clock.fastForward(125000);
-  assert.equal(await p.locator("footer b").innerText(), "NT$1,400");
+  assert.equal(await p.locator("footer b").innerText(), "NT$510");
   assert.match(await p.locator("body").innerText(), /額滿收單會在 Instagram 公告/);
   assert.doesNotMatch(await p.locator("body").innerText(), /截止|收單日期|預計出貨/);
-  assert.match(await p.locator("pre").innerText(), /毛毯/);
-  assert.doesNotMatch(await p.locator("section").filter({hasText:"其他實體商品加購"}).innerText(), /截止/);
-  await p.locator("details [aria-label^=增加]").first().click({timeout: 3000});
-  assert.equal(await p.locator("footer b").innerText(), "NT$2,290");
   await p.goto("http://127.0.0.1:4177");
   await p.locator("footer").waitFor();
   assert.doesNotMatch(await p.locator("body").innerText(), /預覽試算|測試預覽|尚未開放收單/);

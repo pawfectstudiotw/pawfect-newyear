@@ -30,8 +30,10 @@ function productPhoto(name: string) {
   )?.[1] ?? "";
 }
 export const banner = productPhoto("banner");
-export const emailDelivery = "電子圖檔於年前以 Email 寄出，全新插畫委託另與客服確認交期。台灣訂單請確認綠界付款時填寫的 Email 正確，海外訂單請與客服確認收件信箱。";
-export const petLimit = "每個設計最多放 3 隻毛孩，超過 3 隻請分開選購。例如 5 隻毛孩可選三隻款和雙隻款各 1 份，並在備註寫明每款的毛孩名字。";
+export const showcase = productPhoto("showcase");
+const emailTiming = "電子圖檔於年前以 Email 寄出，全新插畫委託另與客服確認交期。";
+export const emailDelivery = emailTiming + "台灣訂單請確認綠界付款時填寫的 Email 正確，海外訂單請與客服確認收件信箱。";
+export const petLimit = "超過 3 隻毛孩請分開選購。\n例如 5 隻毛孩可選三隻款和雙隻款各 1 份，並在備註寫明每款的毛孩名字。\n2隻毛孩若想分開製作，也可選單隻款 2 組。";
 export const overseas = "海外訂單僅接受 PayPal 付款，另收 7% 手續費。實體商品透過中華郵政國際寄送，國際運費及稅金依實際金額收取，不適用台灣免運優惠。";
 export const goods = [
   {
@@ -63,7 +65,7 @@ export const goods = [
   },
   {
     name: "電子圖檔",
-    description: emailDelivery + "\n圓形大頭貼若不需要中文字可告知移除。\n電子圖檔僅供個人收藏、社群分享，嚴禁商用或自行翻印。\n商業用途或自行印製產品需求，請私訊另外購買圖檔授權。",
+    description: emailTiming + "\n圓形大頭貼若不需要中文字可告知移除。\n電子圖檔僅供個人收藏、社群分享，嚴禁商用或自行翻印。",
     spec: "手機桌布＋圓形大頭貼",
     unit: "份",
     keys: ["digital", "digital"],
@@ -77,8 +79,11 @@ export const goods = [
 export const fees = "目前金額尚未包含插畫繪製費用，實際金額將由客服確認。";
 export const freeShippingThreshold = 2000;
 export const deliveryInfo = "未滿額時，綠界付款頁會依您選擇的配送方式顯示運費。";
-export const reminder =
-  "完成試算及傳送訂購需求，不代表正式下單成功。請等待 Pawfect 客服確認商品內容、圖檔、交期及付款資訊。";
+export const reminders = [
+  "傳送訂購需求至LINE後，不代表正式下單成功，請等待客服確認商品內容、圖檔、交期及付款資訊。",
+  "寵物照片請一併傳到LINE給我們唷",
+  "台灣訂單確認後由客服提供綠界連結填寫配送資訊、進行付款",
+];
 export const leadTime = "全新手繪插畫委託需先與客服確認交期，插畫師會依排單狀況告知預計完成時間。若年前名額已滿，能接受年後收貨的顧客仍可委託繪製。";
 export const photoGuide = "請透過官方 LINE 提供毛孩的正面照片，並確認五官清晰、頭部完整。";
 export const cancellation = "付款後即安排製作，無法取消，能接受再下單唷！";

@@ -1,5 +1,4 @@
 import { live, goods, variants } from "./season";
-import extras from "./extras.json";
 export const demo = import.meta.env.MODE === "demo";
 export const money = (v: number) => "NT$" + v.toLocaleString("en-US");
 export const orderStatus = !demo && !live ? "尚未開放收單" : "";
@@ -22,21 +21,5 @@ export function catalog(mode: number) {
       })),
     };
   });
-  return [
-    ...groups,
-    ...extras.map((g, i) => ({
-      name: g.name,
-      spec: "",
-      key: "extra",
-      reason: orderStatus,
-      img: g.img,
-      rows: g.opts.map(([label, price], j) => ({
-        id: "x" + i + "-" + j,
-        label: String(label),
-        price: Number(price),
-        unit: "",
-        img: "",
-      })),
-    })),
-  ];
+  return groups;
 }

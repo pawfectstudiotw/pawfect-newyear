@@ -12,7 +12,6 @@ import {
   Copy,
   Plus,
   Minus,
-  ChevronDown,
 } from "lucide-react";
 import "@fontsource/noto-sans-tc/400.css";
 import "@fontsource/noto-sans-tc/500.css";
@@ -27,8 +26,8 @@ import {
   methods,
   fees,
   portraits,
-  freeShippingThreshold, deliveryInfo,
-  reminder,
+  showcase, freeShippingThreshold, deliveryInfo,
+  reminders,
   emailDelivery, petLimit, overseas, leadTime, photoGuide, cancellation,
   goods,
 } from "./season";
@@ -73,8 +72,7 @@ function App() {
     [buyer, B] = useState(""),
     [note, N] = useState(""),
     [copied, C] = useState("");
-  const groups = catalog(mode),
-    extras = groups.slice(goods.length);
+  const groups = catalog(mode);
   const items = groups.flatMap((g) =>
     g.reason
       ? []
@@ -84,13 +82,11 @@ function App() {
             ...r,
             name: g.name,
             spec: g.spec,
-            extra: g.key === "extra",
             count: qty[r.id],
             sum: r.price * qty[r.id],
           })),
   );
-  const total = items.reduce((s, r) => s + r.sum, 0),
-    extra = items.reduce((s, r) => s + (r.extra ? r.sum : 0), 0);
+  const total = items.reduce((s, r) => s + r.sum, 0);
   const [counts, setCounts] = useState<Record<string, number>>({});
   const unavailable = orderStatus;
   const drawings = portraits.map(({part, price}) => {
@@ -102,7 +98,6 @@ function App() {
   const fee = selected.reduce((sum, d) => sum + d.sum, 0);
   const estimate = total + fee;
   const gap = freeShippingThreshold - estimate;
-  const splitShipping = `台灣訂單的年前及年後商品合併計算、分批寄送。單筆消費滿 ${money(freeShippingThreshold)}，兩次寄送皆免運。未滿額也只需支付一次運費。`;
   const defects = <>收到商品如有瑕疵，請立即聯繫<a className="drawing-link" href={fallback} target="_blank" rel="noopener noreferrer">官方 LINE 客服</a>。</>;
   const questions = [
     ["新春商品可以在過年前收到嗎？", <p>使用既有手繪插畫或毛孩照片製作的紅包袋及斗方春聯，台灣配送可於年前收到。電子圖檔於年前寄出。{leadTime}</p>],
@@ -110,10 +105,10 @@ function App() {
     ["委託全新手繪插畫可以修改嗎？", <DrawingNotes />],
     ["需要提供什麼樣的毛孩照片？", <p>{photoGuide} 若有多隻毛孩，請一併告知每款的毛孩安排。</p>],
     ["電子圖檔何時、如何收到？", <p>{emailDelivery}圖檔僅供個人收藏及社群分享，嚴禁商用或自行翻印。如有商業用途或自行印製產品需求，請私訊另外購買圖檔授權。</p>],
-    ["年前及年後商品一起購買，運費如何計算？", <p>{splitShipping}插畫繪製費與電子圖檔也計入免運門檻。{deliveryInfo}</p>],
+    ["台灣訂單的免運門檻怎麼計算？", <p>台灣單筆消費滿 {money(freeShippingThreshold)} 享免運。插畫繪製費與電子圖檔也計入免運門檻。{deliveryInfo}</p>],
     ["付款後可以取消訂單嗎？", <p>商品皆為專屬客製化製作，{cancellation}</p>],
     ["收到商品有瑕疵怎麼辦？", <p>{defects}我們會協助您處理。</p>],
-    ["超過 3 隻毛孩要怎麼選購？", <p>{petLimit}</p>],
+    ["超過 3 隻毛孩要怎麼選購？", <p style={{whiteSpace:"pre-line"}}>{petLimit}</p>],
     ["海外訂單如何付款及寄送？", <p>{overseas}</p>],
   ] as const;
   const offer = `台灣單筆消費滿 ${money(freeShippingThreshold)} 享免運`;
@@ -143,12 +138,10 @@ function App() {
       : "",
     "－訂購商品－",
     ...items.map(
-      (r) =>
-        (r.extra ? "加購（年後收貨）・" : "") +
-        r.name +
-        " " +
-        r.label +
-        (r.spec ? "（" + r.spec + "）" : "") +
+      (r, index) =>
+        (index + 1) + ". " + r.name +
+        "．" + r.label.split(" · ")[0] +
+        " ( " + r.spec.split("・")[0].replaceAll(" ", "").replace("／", "/").replace("＋", "+") + " )" +
         "\n" +
         money(r.price) +
         " × " +
@@ -157,13 +150,11 @@ function App() {
         "＝" +
         money(r.sum),
     ),
-    "其中加購金額：" + money(extra) + "\n商品金額合計：" + money(total),
+    "商品金額合計：" + money(total),
     mode === 1 ? breakdown : "",
     hasDrawings ? "試算合計（含繪製費）：" + money(estimate) : "",
     "毛孩安排說明／備註：\n" + (note || "無"),
     shipping,
-    overseas,
-    "以上為訂購需求，實際訂單金額及交期以客服確認為準。",
   ]
     .filter(Boolean)
     .join("\n\n");
@@ -238,7 +229,7 @@ function App() {
               <img width="720" height="324" src={banner} alt={`${year} 客製化紅包袋、春聯`} />
             </h1>
           )}
-          <div className="offer">{offer}｜年前、年後商品合併計算</div>
+          <div className="offer">{offer}</div>
           <Title n="01" text="選擇客製化方式" />
           <div className="cards">
             {methods.map(([name, desc], i) => (
@@ -294,12 +285,11 @@ function App() {
         </section>
         <section id="goods">
           <Title n="02" text="選購新春限定商品" />
-          <p className="warn">新春賀詞為固定設計，恕不提供更換。新春限定商品採固定版型，套版後不提供排版預覽、校稿及修改服務。</p>
           <p>
-            {petLimit}兩隻毛孩想分開製作，也可選單隻款 2 組。
+            若毛孩超過 3 隻，請分開選購。 例如 5 隻毛孩可選三隻款和雙隻款各 1 份，並在備註寫明每款的毛孩名字。兩隻毛孩想分開製作，也可選單隻款 2 組。
           </p>
           <div className="cards">
-            {groups.slice(0, goods.length).map((g, i) => {
+            {groups.map((g, i) => {
               const Icon = [Mail, Diamond, Smartphone][i];
               return (
                 <article key={g.name}>
@@ -329,30 +319,12 @@ function App() {
             })}
           </div>
         </section>
-        <section>
-          <Title n="03" text="其他實體商品加購" />
+        <section id="extras">
+          <Title n="03" text="其他實體商品" />
           <div className="delivery-note">
-            <strong>本區所有加購商品一律於農曆年後才能收到。</strong>
-            三種客製化方式皆可加購，實際交期由客服確認。
-            <div>{splitShipping}</div>
+            為專心製作新春限定商品，本區客製化商品品項，將於年後(<strong style={{display:"inline",whiteSpace:"nowrap"}}><time dateTime="2027-02-10">2027/02/10</time></strong>)開始接單，若有任何疑問也歡迎洽詢<a href={fallback} target="_blank" rel="noopener noreferrer">官方LINE</a>。
           </div>
-          {extras[0].reason && (
-            <p className="warn">
-              {extras[0].reason} 可透過 <a href={fallback}>官方 LINE</a> 詢問。
-            </p>
-          )}
-          <div className="extras">
-            {extras.map((g) => (
-              <details key={g.name}>
-                <summary>
-                  <img src={g.img} alt="" loading="lazy" />
-                  <span>{g.name}<small>年後收貨</small></span>
-                  <ChevronDown size={19} />
-                </summary>
-                {rows(g)}
-              </details>
-            ))}
-          </div>
+          <img src={showcase} alt="暫停販售的客製化商品，包含毛毯、抱枕、鑰匙圈、提袋及手機殼等" loading="lazy" width="2240" height="1134" style={{display:"block",width:"100%",height:"auto",marginTop:16,borderRadius:16}} />
         </section>
         <section>
           <Title n="04" text="毛孩資料與備註" />
@@ -385,13 +357,15 @@ function App() {
           <label>
             毛孩安排說明／備註
             <p>
+              {mode === 1 && <>請寫下每隻毛孩的名字和花色或明顯特徵。若毛孩長得很像，請在 LINE 傳送照片時，逐張註明名字。<br /></>}
               若訂購多份商品，並希望使用不同毛孩製作，請於此處註明各商品對應的毛孩名字及數量。
             </p>
             <textarea
-              rows={4}
+              rows={mode === 1 ? 6 : 4}
               value={note}
               onChange={(e) => N(e.target.value)}
               placeholder={
+                (mode === 1 ? "咪咪（虎斑貓）、毛毛（玳瑁貓）\n" : "") +
                 "單隻款紅包袋2組：咪咪1組、毛毛1組。\n雙隻款春聯1組：咪咪＋毛毛。\n單隻款電子圖檔1份：咪咪。"
               }
             />
@@ -418,8 +392,9 @@ function App() {
               {hasDrawings ? "試算合計（含繪製費）" : "商品金額合計"} <span>{money(estimate)}</span>
             </h3>
           </div>
-          <p>{reminder} 台灣訂單確認後由客服提供綠界付款連結。照片請直接傳至 LINE。</p>
-          <p>{overseas}試算金額未含海外手續費、國際運費及稅金。</p>
+          <ul className="order-reminders">
+            {reminders.map(text => <li key={text}>{text}</li>)}
+          </ul>
           <div className="actions">
             <button
               disabled={!total}

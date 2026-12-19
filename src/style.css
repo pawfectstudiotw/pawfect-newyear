@@ -472,3 +472,6 @@ footer a { flex-shrink:0 }
 #faq details[open] summary::after { content: "−" }
 #faq p { margin: 0 0 6px; line-height: 1.85; max-width: 52em }
 #faq summary::-webkit-details-marker { display:none }
+
+.order-reminders { padding-left: 1.4em; display: grid; gap: 6px; }
+.order-reminders li::marker { content: "✦ "; color: var(--r); }
