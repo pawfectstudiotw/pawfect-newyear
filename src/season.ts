@@ -39,7 +39,7 @@ export const goods = [
   {
     name: "紅包袋",
     size: "17.8 × 9 cm",
-    description: "選用 120 磅美術紙，逐一手工裁切、折製，讓每一份新年祝福都更有溫度。",
+    description: "選用美術紙，逐一手工裁切、折製，讓每一份新年祝福都更有溫度。",
     spec: "6 入／組・同組相同設計",
     unit: "組",
     codes: "ABC",
