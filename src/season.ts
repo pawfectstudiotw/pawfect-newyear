@@ -39,14 +39,14 @@ export const goods = [
   {
     name: "紅包袋",
     size: "17.8 × 9 cm",
-    description: "選用美術紙，逐一手工裁切、折製，讓每一份新年祝福都更有溫度。",
+    description: "選用厚磅美術紙，逐一全手工裁切、折製，會有些許白邊透出屬正常現象",
     spec: "6 入／組・同組相同設計",
     unit: "組",
     codes: "ABC",
     keys: ["envelope", "photoEnvelope"],
     prices: [
-      [390, 450, 510],
-      [540, 600, 660],
+      [490, 490, 490],
+      [550, 550, 550],
     ],
     images: ["single", "double", "triple"].map(size => productPhoto("envelope-" + size)),
     back: productPhoto("envelope-back"),
@@ -60,8 +60,8 @@ export const goods = [
     codes: "DEF",
     keys: ["square", "photoSquare"],
     prices: [
-      [120, 130, 140],
-      [250, 300, 350],
+      [150, 150, 150],
+      [200, 200, 200],
     ],
     images: ["single", "double", "triple"].map(size => productPhoto("square-" + size)),
   },
@@ -74,7 +74,7 @@ export const goods = [
     keys: ["digital", "digital"],
     prices: [
       [150, 175, 200],
-      [250, 275, 300],
+      [200, 225, 250],
     ],
     images: ["single", "double", "triple"].map(size => productPhoto("digital-" + size)),
   },
